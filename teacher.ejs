@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Teacher Dashboard — Edvance</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    /* THEME: Purple gradient background, large dark header, white rounded card */
+    :root{
+      --bg-start: #6b21a8; /* purple */
+      --bg-end: #1e40af; /* blue */
+      --header-bg: #2b0a15; /* deep maroon */
+      --card-bg: #faf6fb; /* pale */
+      --muted: #6b6b7a;
+      --accent: #6c27ff; /* vivid purple */
+      --accent-dark: #4b1fbf;
+      --text: #0b1220;
+      --pill-bg: #f0ebff;
+      --table-border: #efeaf6;
+      --button-shadow: rgba(75, 31, 191, 0.25);
+    }
+
+    /* reset any unintended blur */
+    * { filter: none !important; -webkit-filter: none !important; backdrop-filter: none !important; }
+
+    html,body{height:100%;margin:0;font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:var(--text);background: linear-gradient(90deg,var(--bg-start), var(--bg-end));}
+
+    /* Large top header similar to screenshot */
+    header {
+      background: var(--header-bg);
+      color: #fff;
+      padding: 28px 36px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    header .left {
+      font-size:28px;
+      font-weight:800;
+      letter-spacing: -0.5px;
+    }
+    header .right a {
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      padding:8px 12px;
+      border-radius:8px;
+    }
+
+    main {
+      max-width:1200px;
+      margin: -30px auto 60px; /* pull card up under header like screenshot */
+      padding: 0 22px;
+    }
+
+    /* big rounded card */
+    .card {
+      background: var(--card-bg);
+      border-radius:16px;
+      padding:36px;
+      box-shadow: 0 20px 40px rgba(5,5,10,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    /* page heading inside card */
+    .page-title {
+      font-size:28px;
+      color: var(--accent-dark);
+      font-weight:800;
+      margin:0 0 18px 0;
+    }
+    .subtext { color: var(--muted); margin-bottom:18px; }
+
+    /* layout: left (form) - right (table) but in screenshot table centered inside card; we'll show table full width */
+    .form-row { display:flex; gap:14px; margin-bottom:14px; }
+    .form-row input { flex:1; padding:10px 12px; border-radius:10px; border:1px solid var(--table-border); background:white; font-size:14px; box-shadow: none; }
+    .form-actions { display:flex; gap:12px; align-items:center; margin-top:8px; }
+
+    /* table styling */
+    table { width:100%; border-collapse:collapse; margin-top:6px; }
+    thead th {
+      text-align:left;
+      padding:18px 14px;
+      font-weight:700;
+      color: #55307a;
+      background: transparent;
+      font-size:14px;
+      border-bottom:1px solid var(--table-border);
+    }
+    tbody td {
+      padding:18px 14px;
+      font-size:15px;
+      color: #322b3d;
+      border-bottom:1px solid rgba(230,230,240,0.7);
+      vertical-align:middle;
+    }
+
+    /* purple pill for faculty */
+    .faculty-pill {
+      background: var(--pill-bg);
+      color: #3a1a7a;
+      padding:8px 10px;
+      border-radius:999px;
+      display:inline-block;
+      font-weight:600;
+      font-size:13px;
+    }
+
+    /* feedback inputs in table */
+    .feedback-row { display:flex; gap:10px; align-items:center; }
+    .feedback-row input[type="text"], .feedback-row input[type="search"] {
+      padding:10px 12px; border-radius:8px; border:1px solid var(--table-border); background:white; min-width:180px;
+    }
+    .rating-box {
+      width:70px; text-align:center; padding:8px 10px; border-radius:8px; border:1px solid var(--table-border); background:white;
+    }
+
+    /* purple rounded Send button */
+    .btn-send {
+      background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+      color:#fff;
+      padding:10px 14px;
+      border-radius:12px;
+      border:none;
+      cursor:pointer;
+      box-shadow: 0 8px 18px var(--button-shadow);
+      font-weight:700;
+    }
+
+    /* responsive */
+    @media (max-width:1000px) {
+      main { padding: 0 14px; }
+      .form-row { flex-direction:column; }
+      .feedback-row input { min-width:120px; }
+    }
+
+    /* subtle visual niceties */
+    .card-wrapper { padding:36px 36px 48px; }
+    .table-wrap { background: rgba(255,255,255,0.85); padding:18px; border-radius:12px; }
+    .empty { color:var(--muted); padding:28px 0; text-align:center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="left">Welcome, <%= user && user.email ? user.email : 'Teacher' %> (teacher)</div>
+    <div class="right">
+      <a href="/">Home</a>
+      <a href="/logout" style="margin-left:12px">Logout</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="card card-wrapper">
+      <h1 class="page-title">Available Subjects</h1>
+      <p class="subtext">List of subjects students can provide feedback on. Use the form below to add a new subject.</p>
+
+      <!-- Add Subject form (kept unchanged in functionality) -->
+      <form id="addSubjectForm" method="POST" action="/subjects/add" autocomplete="off" style="margin-bottom:18px">
+        <div class="form-row" style="align-items:center">
+          <input id="subjectName" name="subjectName" placeholder="Subject Name (required)" required />
+          <input id="subjectCode" name="subjectCode" placeholder="Subject Code (optional)" />
+          <input id="faculty" name="faculty" placeholder="Faculty (name or leave blank)" />
+          <input id="time" name="time" placeholder="Time / Slot (optional)" />
+          <div style="display:flex;align-items:center;">
+            <button type="submit" class="btn-send" style="padding:10px 16px;border-radius:12px">Add</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Subjects table -->
+      <div class="table-wrap">
+        <% if (!subjects || subjects.length === 0) { %>
+          <div class="empty">No subjects found. Add a subject using the form above.</div>
+        <% } else { %>
+          <table role="table" aria-label="Subjects">
+            <thead>
+              <tr>
+                <th style="min-width:260px">Name</th>
+                <th style="min-width:120px">Code</th>
+                <th style="min-width:160px">Faculty</th>
+                <th style="min-width:120px">Time</th>
+                <th style="min-width:360px">Feedback</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% (subjects || []).forEach(function(s){ %>
+                <tr>
+                  <td><%= s.subject_name || s.subjectName || '—' %></td>
+                  <td><%= s.subject_code || s.subjectCode || '—' %></td>
+                  <td>
+                    <% if (s.faculty) { %>
+                      <span class="faculty-pill"><%= s.faculty %></span>
+                    <% } else if (s.faculty_id) { %>
+                      <span style="color:var(--muted)">ID: <%= s.faculty_id %></span>
+                    <% } else { %>
+                      <span style="color:var(--muted)">—</span>
+                    <% } %>
+                  </td>
+                  <td><%= s.time || '—' %></td>
+                  <td>
+                    <form method="POST" action="/feedback" style="margin:0;display:flex;align-items:center;gap:10px">
+                      <!-- keep field names same as server expects -->
+                      <input type="hidden" name="subject_id" value="<%= s.id || s.subject_id || '' %>">
+                      <input class="rating-box" name="rating" placeholder="1-5" />
+                      <input type="text" name="review" placeholder="short review" style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--table-border)" />
+                      <button type="submit" class="btn-send" style="padding:10px 14px;border-radius:12px">Send</button>
+                    </form>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        <% } %>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // small UX touches - keep default POST behavior
+    (function(){
+      const form = document.getElementById('addSubjectForm');
+      if (!form) return;
+      form.addEventListener('submit', function(){
+        const btn = form.querySelector('button[type="submit"]');
+        if (btn) { btn.disabled = true; btn.innerText = 'Adding…'; setTimeout(()=>{ btn.disabled=false; btn.innerText='Add'; }, 3000); }
+      });
+    })();
+  </script>
+</body>
+</html>

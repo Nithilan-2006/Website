@@ -1,0 +1,267 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Login | Edvance</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    :root{
+      --deep-purple:#120019;
+      --header-bg:#180018;
+      --accent1:#6d2be8;
+      --card-bg:#f5f1fb;
+      --card-text:#4a148c;
+      --muted:#bdb2d9;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(90deg, var(--accent1) 10%, #4a32c7 45%, #2f4aa1 100%);
+      display: flex;
+      flex-direction: column;
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Header section */
+    .topbar {
+      background: var(--header-bg);
+      padding: 18px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.25);
+    }
+
+    .topbar img {
+      height: 48px;
+      width: auto;
+    }
+
+    .topbar .cta {
+      color: #fff;
+      font-weight: 600;
+      font-size: 20px;
+    }
+
+    /* Main section */
+    .hero {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* Card (login box) */
+    .card {
+      width: 420px;
+      max-width: 92%;
+      background: var(--card-bg);
+      color: var(--card-text);
+      padding: 36px 40px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(16, 8, 40, 0.25); /* Reduced blur and opacity */
+      text-align: center;
+
+      /* Ensure no blur is applied */
+      filter: none !important;
+      backdrop-filter: none !important;
+    }
+
+    .card h1 {
+      margin: 0 0 18px 0;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--card-text);
+    }
+
+    .card p.error {
+      color: #c62828;
+      margin: 8px 0 12px;
+      font-size: 0.95rem;
+    }
+
+    form {
+      margin-top: 6px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      text-align: left;
+      margin-bottom: 6px;
+      color: #6b4aa3;
+    }
+
+    select, input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(74, 20, 140, 0.12);
+      background: #fff;
+      font-size: 1rem;
+      box-sizing: border-box;
+      margin-bottom: 14px;
+      outline: none;
+      color: #222;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+    }
+
+    select {
+      background-image: linear-gradient(45deg, transparent 50%, #333 50%),
+                        linear-gradient(135deg, #333 50%, transparent 50%);
+      background-position: calc(100% - 18px) calc(1em + 2px),
+                           calc(100% - 13px) calc(1em + 2px);
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      padding-right: 44px;
+    }
+
+    button[type="submit"] {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 12px 36px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      background: linear-gradient(180deg, var(--accent1), #5a22d9);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(79, 33, 155, 0.25); /* softer shadow */
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(180deg, #7b42ff, #5a22d9);
+    }
+
+    /* Footer section */
+    footer.site-footer {
+      background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.12));
+      padding: 28px 10%;
+      color: #e7e2ff;
+      display: flex;
+      gap: 24px;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-col {
+      min-width: 160px;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 12px 0;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .footer-col a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .footer-col a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding: 12px 0 28px;
+      color: #d6cfee;
+      font-size: 0.95rem;
+      background: transparent;
+    }
+
+    @media (max-width: 720px) {
+      .topbar { padding: 12px 18px; }
+      .topbar .cta { font-size: 16px; }
+      .card { padding: 22px; }
+      footer.site-footer { padding: 20px 6%; }
+      .hero { padding: 28px 12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar" role="banner">
+    <div class="logo">
+      <img src="C:\Users\selva\edvance-node\public\assets\Free (4).png" alt="Edvance logo">
+    </div>
+    <div class="cta">Login to discover more with Edvance</div>
+  </div>
+
+  <div class="hero">
+    <div class="card">
+      <h1>Login to Edvance</h1>
+
+      <% if (error) { %>
+        <p class="error"><%= error %></p>
+      <% } %>
+
+      <form method="POST" action="/login">
+        <label for="role">User Role:</label>
+        <select id="role" name="role" required>
+          <option value="" disabled selected>Select your role</option>
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option> </select>
+
+        <label for="email">Email:</label>
+        <input id="email" type="email" name="email" required>
+
+        <label for="password">Password:</label>
+        <input id="password" type="password" name="password" required>
+
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-col">
+      <h4>About Edvance</h4>
+      <a href="#">Our Mission</a>
+      <a href="#">Team</a>
+      <a href="#">Careers</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help Center</a>
+      <a href="#">FAQs</a>
+      <a href="#">Contact Us</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="#">Twitter</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Instagram</a>
+    </div>
+  </footer>
+
+  <div class="footer-bottom">© 2025 Edvance. All rights reserved.</div>
+
+  <script src="/js/script.js" defer></script>
+</body>
+</html>

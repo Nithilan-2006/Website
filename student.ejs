@@ -1,0 +1,185 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Theme-only overrides: fonts and colors (NO content/variable/file-name changes) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    /* Import the modern clean font used in the design */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    :root{
+      --header-bg: #21001a;       /* deep purple header */
+      --page-grad-start: #6d2be8; /* left purple */
+      --page-grad-end: #2946a6;   /* right blue-purple */
+      --card-bg: #f6f2fb;         /* pale lilac card */
+      --accent: #5a22d9;          /* button / accent */
+      --muted-text: #6b4aa3;
+      --white: #ffffff;
+      --footer-grad: rgba(0,0,0,0.06);
+    }
+
+    /* base */
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: 'Poppins', sans-serif;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      background: linear-gradient(90deg, var(--page-grad-start) 15%, #4a32c7 50%, var(--page-grad-end) 100%);
+      color: var(--white);
+    }
+
+    /* header */
+    header{
+      background: var(--header-bg);
+      padding: 24px 32px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.25);
+    }
+    header h1{
+      margin:0;
+      color:var(--white);
+      font-size: 34px;
+      font-weight:700;
+      letter-spacing: -0.5px;
+    }
+    header a{
+      color:var(--white);
+      text-decoration:none;
+      font-weight:600;
+      background: transparent;
+      padding:10px 18px;
+      border-radius:6px;
+      transition: background 0.15s ease;
+    }
+    header a:hover{
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* main area */
+    section{
+      padding: 44px 80px;
+      display:flex;
+      justify-content:center; /* keep table centered like the screenshot's central card */
+      align-items:flex-start;
+    }
+
+    /* card-like wrapper around the section content to match screenshot look */
+    section > .card-wrapper{
+      width: 70%;
+      max-width: 980px;
+      background: var(--card-bg);
+      color: #3f2166;
+      border-radius: 14px;
+      padding: 28px 36px;
+      box-shadow: 0 10px 30px rgba(16,8,40,0.18);
+      border: 1px solid rgba(74,20,140,0.04);
+    }
+
+    section h2{
+      color: #5a22d9;
+      margin: 0 0 18px 0;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    /* table styling to look modern and integrated with theme */
+    table{
+      width:100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      color: #2b1b45;
+    }
+    table thead th{
+      text-align:left;
+      padding: 12px 14px;
+      background: linear-gradient(180deg, rgba(90,34,217,0.06), rgba(90,34,217,0.03));
+      color: #40156b;
+      font-weight:600;
+      border-bottom: 2px solid rgba(74,20,140,0.06);
+    }
+    table tbody td{
+      padding: 12px 14px;
+      vertical-align: middle;
+      border-bottom: 1px solid rgba(16,8,40,0.04);
+    }
+    table tr:hover td{
+      background: rgba(90,34,217,0.02);
+    }
+
+    /* forms in table (feedback inputs) — keep functional names unchanged but style them */
+    form input[type="text"],
+    form input[type="email"],
+    form input[type="password"],
+    form input[name="rating"],
+    form input[name="review"]{
+      padding:8px 10px;
+      border-radius:6px;
+      border:1px solid rgba(74,20,140,0.12);
+      outline:none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-right:6px;
+      box-sizing:border-box;
+    }
+
+    form button{
+      padding:8px 12px;
+      border-radius:8px;
+      border:none;
+      background: linear-gradient(180deg,var(--accent), #4a10c6);
+      color:var(--white);
+      font-weight:600;
+      cursor:pointer;
+      box-shadow: 0 6px 14px rgba(90,34,217,0.18);
+    }
+    form button:hover{ transform: translateY(-1px); }
+
+    /* make the layout breathe on small screens */
+    @media (max-width: 920px){
+      section{ padding: 28px 24px; }
+      section > .card-wrapper{ width: 100%; padding: 20px; }
+      header h1{ font-size: 24px; }
+    }
+
+    /* ensure any global page tables/controls don't get hidden */
+    table[border="1"] { border: none; } /* remove default border attr visual */
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome, <%= user.email %> (student)</h1>
+    <a href="/logout">Logout</a>
+  </header>
+
+  <section>
+    <div class="card-wrapper">
+      <h2>Available Subjects</h2>
+      <table border="1" cellpadding="6">
+        <tr><th>Name</th><th>Code</th><th>Faculty</th><th>Time</th><th>Feedback</th></tr>
+        <% subjects.forEach(s => { %>
+        <tr>
+          <td><%= s.subject_name %></td>
+          <td><%= s.subject_code %></td>
+          <td><%= s.faculty %></td>
+          <td><%= s.time %></td>
+          <td>
+            <form method="POST" action="/feedback">
+              <input type="hidden" name="subject_id" value="<%= s.id %>">
+              <input name="rating" placeholder="1-5" size="3">
+              <input name="review" placeholder="short review">
+              <button type="submit">Send</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </table>
+    </div>
+  </section>
+</body>
+</html>
